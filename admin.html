@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Content Manager</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body class="admin-body">
+    <div id="adminLoginScreen" class="admin-login-screen">
+      <div class="login-card">
+        <p class="eyebrow">Private access</p>
+        <h1>Admin Login</h1>
+        <form id="adminLoginForm" class="login-form">
+          <label>
+            <span>Username</span>
+            <input id="adminUsername" name="username" type="text" placeholder="admin" autocomplete="username" required />
+          </label>
+          <label>
+            <span>Password</span>
+            <input id="adminPassword" name="password" type="password" placeholder="Enter password" autocomplete="current-password" required />
+          </label>
+          <button class="button" type="submit">Login</button>
+          <a class="button-secondary home-button" href="index.html">Back to Home</a>
+        </form>
+        <p class="login-hint">Default login: username <strong>admin</strong> and password <strong>admin123</strong></p>
+      </div>
+    </div>
+
+    <div id="adminShell" class="admin-shell hidden">
+      <aside class="admin-sidebar">
+        <div>
+          <p class="eyebrow">Portfolio CMS</p>
+          <h1>Manage your site</h1>
+        </div>
+
+        <nav class="admin-nav" aria-label="Admin sections">
+          <a href="#profile-panel">Profile</a>
+          <a href="#projects-panel">Projects</a>
+          <a href="#blog-panel">Research</a>
+          <a href="#demo-panel">Demo</a>
+        </nav>
+
+        <div class="admin-actions">
+          <button id="saveLocal" class="button" type="button">Save to browser</button>
+          <button id="exportJson" class="button-secondary" type="button">Download JSON</button>
+          <label class="import-button">
+            <span>Import JSON</span>
+            <input id="importJson" type="file" accept="application/json" />
+          </label>
+          <button id="resetData" class="button-secondary danger" type="button">Reset</button>
+          <button id="logoutAdmin" class="button-secondary" type="button">Logout</button>
+          <a class="button-secondary home-button" href="index.html">Back to Home</a>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <section id="profile-panel" class="admin-panel">
+          <div class="panel-header">
+            <p class="eyebrow">Profile</p>
+            <h2>Personal details</h2>
+          </div>
+
+          <form id="profileForm" class="admin-form">
+            <div class="form-grid two-col">
+              <label>
+                <span>Name</span>
+                <input name="name" type="text" placeholder="Your full name" />
+              </label>
+              <label>
+                <span>Title</span>
+                <input name="title" type="text" placeholder="Data Analyst" />
+              </label>
+            </div>
+
+            <label>
+              <span>Tagline</span>
+              <textarea name="tagline" rows="3" placeholder="Short summary you want on the hero section"></textarea>
+            </label>
+
+            <div class="form-grid two-col">
+              <label>
+                <span>Email</span>
+                <input name="email" type="email" placeholder="hello@yourdomain.com" />
+              </label>
+              <label>
+                <span>LinkedIn</span>
+                <input name="linkedin" type="url" placeholder="https://linkedin.com/in/yourname" />
+              </label>
+            </div>
+
+            <div class="form-grid two-col">
+              <label>
+                <span>GitHub</span>
+                <input name="github" type="url" placeholder="https://github.com/yourusername" />
+              </label>
+              <label>
+                <span>Resume URL</span>
+                <input name="resume" type="url" placeholder="assets/resume/Olojo Eyitayomi Resume.pdf" />
+              </label>
+            </div>
+          </form>
+        </section>
+
+        <section id="projects-panel" class="admin-panel">
+          <div class="panel-header">
+            <p class="eyebrow">Projects</p>
+            <h2>Portfolio items</h2>
+            <button id="addProject" class="button-secondary" type="button">Add project</button>
+          </div>
+          <div id="projectList" class="stack-list"></div>
+        </section>
+
+        <section id="blog-panel" class="admin-panel">
+          <div class="panel-header">
+            <p class="eyebrow">Research</p>
+            <h2>Articles & analyses</h2>
+            <button id="addBlog" class="button-secondary" type="button">Add article</button>
+          </div>
+          <div id="blogList" class="stack-list"></div>
+        </section>
+
+        <section id="demo-panel" class="admin-panel">
+          <div class="panel-header">
+            <p class="eyebrow">Demo</p>
+            <h2>Embedded dashboard settings</h2>
+          </div>
+
+          <form id="demoForm" class="admin-form">
+            <label>
+              <span>Power BI / Tableau embed URL</span>
+              <input name="embedUrl" type="url" placeholder="https://app.powerbi.com/view?r=..." />
+            </label>
+            <label>
+              <span>Dashboard description</span>
+              <textarea name="description" rows="4" placeholder="Short explanation of the live dashboard"></textarea>
+            </label>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/admin.js"></script>
+  </body>
+</html>

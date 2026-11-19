@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Fleet Performance & Safety Dashboard",
+    "summary": "A logistics KPI dashboard designed to track revenue, fuel efficiency, safety incidents, preventative maintenance, and driver productivity across an operational fleet.",
+    "initials": "FP",
+    "tags": ["Power BI", "DAX", "SQL", "Fleet Ops"],
+    "liveDemo": "https://app.powerbi.com/view?r=YOUR_PBI_EMBED_LINK",
+    "github": "https://github.com/yourusername/fleet-performance-dashboard"
+  },
+  {
+    "name": "Revenue & Pipeline Analysis",
+    "summary": "A revenue trend and pipeline-health project that surfaces conversion bottlenecks, segment performance, and opportunities for operational efficiency.",
+    "initials": "RP",
+    "tags": ["Excel", "Python", "Power BI", "Forecasting"],
+    "liveDemo": "#",
+    "github": "https://github.com/yourusername/revenue-pipeline-analysis"
+  },
+  {
+    "name": "Customer Retention Deep Dive",
+    "summary": "A churn analysis using cleaned customer event data to identify retention drivers, risky segments, and revenue-at-risk opportunities.",
+    "initials": "CR",
+    "tags": ["SQL", "Python", "Visualization", "Retention"],
+    "liveDemo": "#",
+    "github": "https://github.com/yourusername/customer-retention-analysis"
+  }
+]

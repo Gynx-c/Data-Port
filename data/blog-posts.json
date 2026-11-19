@@ -1,0 +1,20 @@
+[
+  {
+    "title": "From raw logs to reliable insights: a practical data-cleaning workflow",
+    "category": "Data Cleaning",
+    "excerpt": "A short guide to standardizing messy operational data before modeling, dashboarding, or analysis.",
+    "link": "blog.html"
+  },
+  {
+    "title": "Three KPI mistakes that quietly distort business performance",
+    "category": "Analytics Strategy",
+    "excerpt": "How incomplete metric definitions and unstable baselines can make dashboards look polished while misleading decision-makers.",
+    "link": "blog.html"
+  },
+  {
+    "title": "Why Excel still matters in a modern analytics workflow",
+    "category": "Reporting",
+    "excerpt": "When quick investigation, validation, and stakeholder communication still favor Excel over heavier tooling.",
+    "link": "blog.html"
+  }
+]

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Python">
+  <rect width="120" height="120" rx="18" fill="#e8e8e6"/>
+  <path d="M46 28h28c7 0 12 5 12 12v12H46V40c0-7 5-12 12-12zm18 28h32c7 0 12 5 12 12v12H46V68c0-7 5-12 12-12h6z" fill="#202020"/>
+  <path d="M74 28v12h26c7 0 12 5 12 12v12H72V68c0-7-5-12-12-12H46V44c0-7 5-12 12-12h16zm-28 28H46v24h32V68H46z" fill="#666666"/>
+  <text x="60" y="100" text-anchor="middle" font-size="16" font-family="Arial, sans-serif" font-weight="700" fill="#202020">PY</text>
+</svg>

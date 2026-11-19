@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Excel">
+  <rect width="120" height="120" rx="18" fill="#e8e8e6"/>
+  <rect x="22" y="26" width="76" height="68" rx="12" fill="#ffffff" stroke="#202020" stroke-width="2"/>
+  <path d="M36 44H84M36 60H84M36 76H84M48 30V88M72 30V88" stroke="#202020" stroke-width="3" stroke-linecap="round"/>
+  <text x="60" y="98" text-anchor="middle" font-size="16" font-family="Arial, sans-serif" font-weight="700" fill="#202020">XL</text>
+</svg>

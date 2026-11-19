@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="SQL">
+  <rect width="120" height="120" rx="18" fill="#e8e8e6"/>
+  <rect x="18" y="28" width="84" height="64" rx="12" fill="#ffffff" stroke="#202020" stroke-width="2"/>
+  <text x="60" y="68" text-anchor="middle" font-size="20" font-family="Arial, sans-serif" font-weight="700" fill="#202020">SQL</text>
+</svg>

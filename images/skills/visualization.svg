@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Visualization">
+  <rect width="120" height="120" rx="18" fill="#e8e8e6"/>
+  <path d="M26 82L46 64L58 72L84 42L94 52V88H26Z" fill="#202020"/>
+  <path d="M26 82H94" stroke="#666666" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="46" cy="64" r="6" fill="#a3a3a3"/>
+  <circle cx="58" cy="72" r="6" fill="#a3a3a3"/>
+  <circle cx="84" cy="42" r="6" fill="#a3a3a3"/>
+  <text x="60" y="104" text-anchor="middle" font-size="13" font-family="Arial, sans-serif" font-weight="700" fill="#202020">VIZ</text>
+</svg>

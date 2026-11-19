@@ -1,0 +1,61 @@
+{
+  "profile": {
+    "name": "Your Name",
+    "title": "Data Analyst",
+    "tagline": "Turning messy data into clear decisions.",
+    "email": "hello@yourdomain.com",
+    "linkedin": "https://linkedin.com/in/yourname",
+    "github": "https://github.com/yourusername",
+    "resume": "assets/resume/resume-data-analyst.pdf"
+  },
+  "projects": [
+    {
+      "name": "Fleet Performance & Safety Dashboard",
+      "summary": "A logistics KPI dashboard designed to track revenue, fuel efficiency, safety incidents, preventative maintenance, and driver productivity across an operational fleet.",
+      "initials": "FP",
+      "tags": "Power BI, DAX, SQL, Fleet Ops",
+      "liveDemo": "https://app.powerbi.com/view?r=YOUR_PBI_EMBED_LINK",
+      "github": "https://github.com/yourusername/fleet-performance-dashboard"
+    },
+    {
+      "name": "Revenue & Pipeline Analysis",
+      "summary": "A revenue trend and pipeline-health project that surfaces conversion bottlenecks, segment performance, and opportunities for operational efficiency.",
+      "initials": "RP",
+      "tags": "Excel, Python, Power BI, Forecasting",
+      "liveDemo": "#",
+      "github": "https://github.com/yourusername/revenue-pipeline-analysis"
+    },
+    {
+      "name": "Customer Retention Deep Dive",
+      "summary": "A churn analysis using cleaned customer event data to identify retention drivers, risky segments, and revenue-at-risk opportunities.",
+      "initials": "CR",
+      "tags": "SQL, Python, Visualization, Retention",
+      "liveDemo": "#",
+      "github": "https://github.com/yourusername/customer-retention-analysis"
+    }
+  ],
+  "blog": [
+    {
+      "title": "From raw logs to reliable insights: a practical data-cleaning workflow",
+      "category": "Data Cleaning",
+      "excerpt": "A short guide to standardizing messy operational data before modeling, dashboarding, or analysis.",
+      "link": "blog.html"
+    },
+    {
+      "title": "Three KPI mistakes that quietly distort business performance",
+      "category": "Analytics Strategy",
+      "excerpt": "How incomplete metric definitions and unstable baselines can make dashboards look polished while misleading decision-makers.",
+      "link": "blog.html"
+    },
+    {
+      "title": "Why Excel still matters in a modern analytics workflow",
+      "category": "Reporting",
+      "excerpt": "When quick investigation, validation, and stakeholder communication still favor Excel over heavier tooling.",
+      "link": "blog.html"
+    }
+  ],
+  "demo": {
+    "embedUrl": "https://app.powerbi.com/view?r=YOUR_POWER_BI_EMBED_LINK",
+    "description": "Interactive dashboard preview for logistics and fleet operations."
+  }
+}
