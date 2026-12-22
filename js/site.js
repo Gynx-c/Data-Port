@@ -12,7 +12,18 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function isUsableLink(url) {
-    return Boolean(url) && url !== '#' && !/YOUR_|yourusername|yourdomain/i.test(url);
+    if (typeof url !== 'string') return false;
+    const value = url.trim();
+    if (!value || value === '#' || /YOUR_|yourusername|yourdomain/i.test(value)) return false;
+    // Reject whitespace/control characters, backslash tricks, and
+    // protocol-relative URLs, which can smuggle in an unexpected scheme/host.
+    if (/[\s\\\u0000-\u001f\u007f]/.test(value) || value.startsWith('//')) return false;
+    try {
+      const parsed = new URL(value, 'https://example.invalid/');
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    } catch {
+      return false;
+    }
   }
 
   function limitedItems(target, items) {
