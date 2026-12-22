@@ -38,6 +38,14 @@ const server = http.createServer((request, response) => {
 
   if (pathname === '/') pathname = '/index.html';
 
+  // Never serve dotfiles or dot-directories (e.g. /.git/config, /.env),
+  // even on localhost.
+  if (pathname.split('/').some((segment) => segment.startsWith('.') && segment !== '.' && segment !== '..')) {
+    response.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+    response.end('<h1>404 — Page not found</h1><p><a href="/">Back to home</a></p>');
+    return;
+  }
+
   const filePath = path.resolve(root, `.${pathname}`);
   if (filePath !== root && !filePath.startsWith(`${root}${path.sep}`)) {
     response.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
