@@ -29,12 +29,9 @@ $env:PORT=3000; npm run dev
 - `index.html` – landing page with hero, about, skills, portfolio preview, demo section, blog preview, and contact form
 - `projects.html` – full project portfolio page
 - `blog.html` – research and writing archive page
-- `admin.html` – personal content management dashboard for adding projects, research, and profile content
 - `css/styles.css` – main site styling and responsive layout
-- `css/admin.css` – admin dashboard styling
 - `js/site.js` – project/blog rendering, contact form handling, and simple interactivity
-- `js/admin.js` – admin dashboard logic for saving, importing, and exporting content
-- `data/site-content.json` – the main content file used by the site and exported from the admin panel
+- `data/site-content.json` – the main content file used by the site (profile, projects, blog)
 - `data/projects.json` – fallback project metadata
 - `data/blog-posts.json` – fallback blog metadata
 - `images/` – images and branding assets
@@ -43,29 +40,13 @@ $env:PORT=3000; npm run dev
 - `package.json` – `npm run dev` / `npm start` scripts
 - `scripts/dev-server.js` – dependency-free local development server
 
-## Self-serve content manager
+## Editing content
 
-Open `admin.html` in your browser to manage the content yourself without editing project files by hand.
-
-From that page you can:
-
-- update your profile and contact information
-- add or remove projects
-- add or remove research/blog items
-- update the embedded dashboard URL
-- export the final content as a JSON file
-- import a saved JSON file later
-
-The data is saved in your browser first, and then you can download a `site-content.json` file to keep with the site or upload it again later.
+Site content lives in `data/site-content.json` (profile, projects, blog entries). Edit that file directly, then verify locally with `npm run dev` before merging changes to `main` through a pull request. There is deliberately no public admin page: a browser-only login is not real security.
 
 ## How to add a new project
 
-1. Open `admin.html` and add a new project card.
-2. Fill in the project title, summary, tags, and links.
-3. Click "Download JSON" and save the file.
-4. Use that JSON as your content source for the final static site.
-
-If you prefer to edit raw JSON directly:
+Add an entry to the `projects` list in `data/site-content.json`:
 
 ```json
 {
@@ -80,9 +61,7 @@ If you prefer to edit raw JSON directly:
 
 ## How to add a blog/article entry
 
-1. Open `admin.html`.
-2. Add an article card with title, category, excerpt, and link.
-3. Export the JSON again when finished.
+Add an entry to the `blog` list in `data/site-content.json` with title, category, excerpt, and link.
 
 ## Deployment
 
@@ -100,6 +79,6 @@ Use the resume PDF at `assets/resume/Olojo Eyitayomi Resume.pdf`.
 
 ## Notes
 
-- The Power BI demo block still includes a placeholder embed URL. Replace it with an actual Publish to Web iframe URL, or remove the demo section until one is available.
+- The featured section showcases DataDojo. Dashboard screenshots/PDF demos can be added later; do not embed confidential employer or client dashboards.
 - The contact form posts through FormSubmit to the email address shown on the site; confirm that address before deployment.
-- `admin.html` is a browser-only content editor. Its login is not real security, so do not rely on it to protect anything sensitive.
+- `main` is protected: changes land through a test branch and pull request after local verification.
