@@ -1,0 +1,1 @@
+{"description":"Olojo Eyitayomi's data analyst portfolio website","engines":{"node":">=18"},"name":"data-port","private":true,"scripts":{"dev":"node scripts/dev-server.js","start":"node scripts/dev-server.js"},"version":"1.0.0"}

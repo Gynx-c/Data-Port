@@ -2,6 +2,28 @@
 
 This portfolio is designed as a static website for a data professional. It is built to be fast, mobile-friendly, and easy to deploy to GitHub Pages, Netlify, or Vercel without any server setup.
 
+## Run locally
+
+You need Node.js 18 or newer. No dependencies need to be installed.
+
+```bash
+npm run dev
+```
+
+Then open <http://localhost:8080> in your browser. Press `Ctrl+C` in the terminal to stop the server.
+
+If port 8080 is already in use, choose another port. On macOS/Linux:
+
+```bash
+PORT=3000 npm run dev
+```
+
+On Windows PowerShell:
+
+```powershell
+$env:PORT=3000; npm run dev
+```
+
 ## Folder structure
 
 - `index.html` – landing page with hero, about, skills, portfolio preview, demo section, blog preview, and contact form
@@ -18,6 +40,8 @@ This portfolio is designed as a static website for a data professional. It is bu
 - `images/` – images and branding assets
 - `assets/resume/` – downloadable resume PDF
 - `favicon.svg` – favicon for branding and browser tabs
+- `package.json` – `npm run dev` / `npm start` scripts
+- `scripts/dev-server.js` – dependency-free local development server
 
 ## Self-serve content manager
 
