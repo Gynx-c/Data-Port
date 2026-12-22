@@ -15,12 +15,12 @@ const defaultData = {
   },
   projects: [
     {
-      name: 'Fleet Performance & Safety Dashboard',
-      summary: 'A logistics KPI dashboard designed to track revenue, fuel efficiency, safety incidents, preventative maintenance, and driver productivity across an operational fleet.',
-      initials: 'FP',
-      tags: 'Power BI, DAX, SQL, Fleet Ops',
-      liveDemo: 'https://app.powerbi.com/view?r=YOUR_PBI_EMBED_LINK',
-      github: 'https://github.com/yourusername/fleet-performance-dashboard'
+      name: 'DataDojo',
+      summary: "An interactive data-skills learning platform I'm building with Next.js, React, TypeScript, Tailwind CSS and Supabase, designed to make practising analytics skills hands-on.",
+      initials: 'DD',
+      tags: 'Next.js, React, TypeScript, Supabase',
+      liveDemo: '#',
+      github: 'https://github.com/Gynx-c/DataDojo'
     }
   ],
   blog: [
@@ -32,8 +32,8 @@ const defaultData = {
     }
   ],
   demo: {
-    embedUrl: 'https://app.powerbi.com/view?r=YOUR_POWER_BI_EMBED_LINK',
-    description: 'Interactive dashboard preview for logistics and fleet operations.'
+    embedUrl: '#',
+    description: 'Featured project: DataDojo, an interactive data-skills learning platform built with Next.js, React, TypeScript, Tailwind CSS and Supabase.'
   }
 };
 
