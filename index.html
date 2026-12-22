@@ -3,14 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Your Name | Data Analyst Portfolio</title>
+    <title>Olojo Eyitayomi | Data Analyst Portfolio</title>
     <meta name="description" content="Data Analyst portfolio showcasing SQL, Power BI, Excel, Python, and data storytelling projects." />
-    <meta name="theme-color" content="#07111f" />
-    <meta property="og:title" content="Your Name | Data Analyst" />
+    <meta name="theme-color" content="#f3f3f1" />
+    <meta property="og:title" content="Olojo Eyitayomi | Data Analyst" />
     <meta property="og:description" content="Data Analyst specializing in SQL, Power BI, Excel, Python, and dashboard storytelling." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" />
-    <meta property="og:url" content="https://yourdomain.com" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
@@ -28,7 +26,6 @@
           <a href="#demo">Demo</a>
           <a href="#blog">Blog</a>
           <a href="#contact">Contact</a>
-          <a href="admin.html">Admin</a>
         </nav>
         <a class="nav-cta" href="assets/resume/Olojo Eyitayomi Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
       </div>
@@ -171,7 +168,7 @@
             <p class="eyebrow">Portfolio</p>
             <h2>Selected projects and dashboards.</h2>
           </div>
-          <div class="card-grid card-grid-3" data-project-list></div>
+          <div class="card-grid card-grid-3" data-project-list data-limit="3"></div>
           <div class="hero-actions" style="margin-top: 2rem;">
             <a class="button" href="projects.html">Open Full Portfolio</a>
           </div>
@@ -215,7 +212,7 @@
             <p class="eyebrow">Research & Writing</p>
             <h2>Notes on analytics, dashboards, and data quality.</h2>
           </div>
-          <div class="card-grid card-grid-3" data-blog-list></div>
+          <div class="card-grid card-grid-3" data-blog-list data-limit="3"></div>
           <div class="hero-actions" style="margin-top: 2rem;">
             <a class="button-secondary" href="blog.html">Explore Articles</a>
           </div>
@@ -226,30 +223,30 @@
         <div class="container">
           <div class="section-header">
             <p class="eyebrow">Contact</p>
-            <h2>I am opened to connecting with like minds</h2>
+            <h2>I'm open to connecting and collaborating.</h2>
           </div>
 
           <div class="contact-grid">
             <aside class="contact-card">
               <ul class="contact-list">
-                <li><strong>Email:</strong> <a href="mailto:hello@yourdomain.com">olojoeyitayomi@gmail.com</a></li>
+                <li><strong>Email:</strong> <a href="mailto:olojoeyitayo@gmail.com">olojoeyitayo@gmail.com</a></li>
                 <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/olojo-eyitayomi-15304b28a" target="_blank" rel="noreferrer">https://www.linkedin.com/in/olojo-eyitayomi-15304b28a</a></li>
-                <li><strong>GitHub:</strong> <a href="https://github.com/yourusername" target="_blank" rel="noreferrer">github.com/gynx-c</a></li>
+                <li><strong>GitHub:</strong> <a href="https://github.com/Gynx-c" target="_blank" rel="noreferrer">github.com/Gynx-c</a></li>
               </ul>
             </aside>
 
-            <form id="contact-form" class="contact-form" action="https://formsubmit.co/olojoeyitayomi@gmail.com" method="POST">
+            <form id="contact-form" class="contact-form" action="https://formsubmit.co/olojoeyitayo@gmail.com" method="POST">
               <input type="hidden" name="_captcha" value="false" />
               <input type="hidden" name="_subject" value="New portfolio contact message" />
               <input type="hidden" name="_template" value="table" />
               <div class="form-row">
                 <div class="field">
                   <label for="name">Name</label>
-                  <input id="name" name="name" type="text" placeholder="Your name" required />
+                  <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required />
                 </div>
                 <div class="field">
                   <label for="email">Email</label>
-                  <input id="email" name="email" type="email" placeholder="you@example.com" required />
+                  <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
                 </div>
                 <div class="field">
                   <label for="message">Message</label>
@@ -265,9 +262,11 @@
 
     <footer class="footer">
       <div class="container footer-inner">
-        <div>© 2026 Your Name</div>
+        <div>© 2026 Olojo Eyitayomi</div>
         <div>Data Analyst Portfolio</div>
       </div>
     </footer>
 
-   
+    <script src="js/site.js"></script>
+  </body>
+</html>

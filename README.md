@@ -50,7 +50,7 @@ If you prefer to edit raw JSON directly:
   "initials": "PN",
   "tags": "Power BI, SQL, DAX",
   "liveDemo": "https://your-demo-link.com",
-  "github": "https://github.com/yourusername/project"
+  "github": "https://github.com/Gynx-c/project"
 }
 ```
 
@@ -74,29 +74,8 @@ No backend is required unless you want to connect the contact form to a provider
 
 Use the resume PDF at `assets/resume/Olojo Eyitayomi Resume.pdf`.
 
-## Deployment
-
-Because this site is static, it can be deployed on any static host:
-
-- GitHub Pages
-- Netlify
-- Vercel
-
-No backend is required unless you want to connect the contact form to a provider such as FormSubmit, Formspree, or your own email API.
-
-## Customization
-
-Update the content in `index.html` and the JSON files with your real:
-
-- name
-- title
-- summary
-- links
-- project details
-- contact info
-- resume link
-
 ## Notes
 
-- The Power BI demo block includes a placeholder embed URL. Replace it with your actual Publish to Web iframe URL when available.
-- The contact form currently posts to a placeholder email address and should be updated to your actual email or a static-form service.
+- The Power BI demo block still includes a placeholder embed URL. Replace it with an actual Publish to Web iframe URL, or remove the demo section until one is available.
+- The contact form posts through FormSubmit to the email address shown on the site; confirm that address before deployment.
+- `admin.html` is a browser-only content editor. Its login is not real security, so do not rely on it to protect anything sensitive.

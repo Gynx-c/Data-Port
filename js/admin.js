@@ -5,12 +5,12 @@ const ADMIN_PASSWORD = 'admin123';
 
 const defaultData = {
   profile: {
-    name: 'Your Name',
+    name: 'Olojo Eyitayomi',
     title: 'Data Analyst',
     tagline: 'Turning messy data into clear decisions.',
-    email: 'hello@yourdomain.com',
-    linkedin: 'https://linkedin.com/in/yourname',
-    github: 'https://github.com/yourusername',
+    email: 'olojoeyitayo@gmail.com',
+    linkedin: 'https://www.linkedin.com/in/olojo-eyitayomi-15304b28a',
+    github: 'https://github.com/Gynx-c',
     resume: 'assets/resume/Olojo Eyitayomi Resume.pdf'
   },
   projects: [
@@ -273,6 +273,7 @@ function loginAdmin(event) {
 
   if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
     setAdminAccess(true);
+    hydrateFromStorage();
     return;
   }
 

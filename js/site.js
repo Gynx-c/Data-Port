@@ -2,28 +2,56 @@ document.addEventListener('DOMContentLoaded', function () {
   const projectTarget = document.querySelector('[data-project-list]');
   const blogTarget = document.querySelector('[data-blog-list]');
 
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function isUsableLink(url) {
+    return Boolean(url) && url !== '#' && !/YOUR_|yourusername|yourdomain/i.test(url);
+  }
+
+  function limitedItems(target, items) {
+    const limit = Number(target?.dataset.limit);
+    return Number.isFinite(limit) && limit > 0 ? items.slice(0, limit) : items;
+  }
+
   function renderProjectCards(projects) {
     if (!projectTarget) return;
-    const items = projects.slice(0, 3);
-    projectTarget.innerHTML = items.map((project) => {
+    if (!Array.isArray(projects) || projects.length === 0) {
+      projectTarget.innerHTML = '<p>Projects will appear here once they are added.</p>';
+      return;
+    }
+
+    projectTarget.innerHTML = limitedItems(projectTarget, projects).map((project) => {
       const tags = Array.isArray(project.tags)
         ? project.tags
         : String(project.tags || '').split(',').map((tag) => tag.trim()).filter(Boolean);
+      const initials = project.initials || String(project.name || 'Project').slice(0, 2).toUpperCase();
+      const links = [
+        isUsableLink(project.liveDemo)
+          ? `<a href="${escapeHtml(project.liveDemo)}" class="button-secondary" target="_blank" rel="noreferrer">Live Demo</a>`
+          : '',
+        isUsableLink(project.github)
+          ? `<a href="${escapeHtml(project.github)}" class="button-secondary" target="_blank" rel="noreferrer">GitHub / Source</a>`
+          : ''
+      ].join('');
 
       return `
         <article class="project-card">
-          <div class="project-thumb">${project.initials || project.name.slice(0, 2).toUpperCase()}</div>
+          <div class="project-thumb">${escapeHtml(initials)}</div>
           <div>
-            <h3>${project.name}</h3>
-            <p>${project.summary}</p>
+            <h3>${escapeHtml(project.name)}</h3>
+            <p>${escapeHtml(project.summary)}</p>
           </div>
           <div class="tag-list">
-            ${tags.map((tag) => `<span class="tag">${tag}</span>`).join('')}
+            ${tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}
           </div>
-          <div class="project-links">
-            <a href="${project.liveDemo || '#'}" class="button-secondary" target="_blank" rel="noreferrer">Live Demo</a>
-            <a href="${project.github || '#'}" class="button-secondary" target="_blank" rel="noreferrer">GitHub / Source</a>
-          </div>
+          ${links ? `<div class="project-links">${links}</div>` : ''}
         </article>
       `;
     }).join('');
@@ -31,63 +59,68 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function renderBlogCards(posts) {
     if (!blogTarget) return;
-    blogTarget.innerHTML = posts.slice(0, 3).map((post) => `
-      <article class="blog-card">
-        <p class="eyebrow">${post.category}</p>
-        <h3>${post.title}</h3>
-        <p>${post.excerpt}</p>
-        <div class="project-links">
-          <a href="${post.link || '#'}" class="button-secondary">Read article</a>
-        </div>
-      </article>
-    `).join('');
+    if (!Array.isArray(posts) || posts.length === 0) {
+      blogTarget.innerHTML = '<p>Articles will appear here once they are added.</p>';
+      return;
+    }
+
+    blogTarget.innerHTML = limitedItems(blogTarget, posts).map((post) => {
+      const hasArticle = isUsableLink(post.link) && post.link !== 'blog.html';
+      return `
+        <article class="blog-card">
+          <p class="eyebrow">${escapeHtml(post.category)}</p>
+          <h3>${escapeHtml(post.title)}</h3>
+          <p>${escapeHtml(post.excerpt)}</p>
+          <div class="project-links">
+            ${hasArticle
+              ? `<a href="${escapeHtml(post.link)}" class="button-secondary">Read article</a>`
+              : '<span class="tag">Article coming soon</span>'}
+          </div>
+        </article>
+      `;
+    }).join('');
   }
 
-  fetch('data/site-content.json')
-    .then((response) => response.ok ? response.json() : null)
-    .then((content) => {
+  async function fetchJson(path) {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error(`Could not load ${path}`);
+    return response.json();
+  }
+
+  async function loadContent() {
+    let content = null;
+    try {
+      content = await fetchJson('data/site-content.json');
+    } catch (error) {
+      content = null;
+    }
+
+    if (projectTarget) {
       if (content && Array.isArray(content.projects)) {
         renderProjectCards(content.projects);
       } else {
-        return fetch('data/projects.json');
+        try {
+          renderProjectCards(await fetchJson('data/projects.json'));
+        } catch (error) {
+          projectTarget.innerHTML = '<p>Project data is not available yet.</p>';
+        }
       }
-    })
-    .then((response) => {
-      if (!response) return;
-      return response.json();
-    })
-    .then((projects) => {
-      if (!projects || !projectTarget) return;
-      renderProjectCards(projects);
-    })
-    .catch(() => {
-      if (projectTarget) {
-        projectTarget.innerHTML = '<p>Project data is not available yet. Add your entries to data/projects.json or the admin dashboard.</p>';
-      }
-    });
+    }
 
-  fetch('data/site-content.json')
-    .then((response) => response.ok ? response.json() : null)
-    .then((content) => {
+    if (blogTarget) {
       if (content && Array.isArray(content.blog)) {
         renderBlogCards(content.blog);
       } else {
-        return fetch('data/blog-posts.json');
+        try {
+          renderBlogCards(await fetchJson('data/blog-posts.json'));
+        } catch (error) {
+          blogTarget.innerHTML = '<p>Articles will appear here once they are added.</p>';
+        }
       }
-    })
-    .then((response) => {
-      if (!response) return;
-      return response.json();
-    })
-    .then((posts) => {
-      if (!posts || !blogTarget) return;
-      renderBlogCards(posts);
-    })
-    .catch(() => {
-      if (blogTarget) {
-        blogTarget.innerHTML = '<p>Blog posts will appear here once you add entries via the admin dashboard.</p>';
-      }
-    });
+    }
+  }
+
+  loadContent();
 
   const contactForm = document.querySelector('#contact-form');
   if (contactForm) {
@@ -99,11 +132,8 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!name || !email || !message) {
         event.preventDefault();
         alert('Please complete the required fields before sending your message.');
-        return;
       }
-
-      contactForm.action = 'https://formsubmit.co/hello@yourdomain.com';
-      contactForm.method = 'POST';
+      // Otherwise submit to the FormSubmit address declared in index.html.
     });
   }
 });
