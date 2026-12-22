@@ -1,26 +1,54 @@
 [
   {
-    "name": "Fleet Performance & Safety Dashboard",
-    "summary": "A logistics KPI dashboard designed to track revenue, fuel efficiency, safety incidents, preventative maintenance, and driver productivity across an operational fleet.",
-    "initials": "FP",
-    "tags": ["Power BI", "DAX", "SQL", "Fleet Ops"],
-    "liveDemo": "https://app.powerbi.com/view?r=YOUR_PBI_EMBED_LINK",
-    "github": "https://github.com/yourusername/fleet-performance-dashboard"
+    "name": "DataDojo",
+    "summary": "An interactive data-skills learning platform I'm building with Next.js, React, TypeScript, Tailwind CSS and Supabase, designed to make practising analytics skills hands-on.",
+    "initials": "DD",
+    "tags": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Supabase"
+    ],
+    "liveDemo": "#",
+    "github": "https://github.com/Gynx-c/DataDojo"
   },
   {
-    "name": "Revenue & Pipeline Analysis",
-    "summary": "A revenue trend and pipeline-health project that surfaces conversion bottlenecks, segment performance, and opportunities for operational efficiency.",
-    "initials": "RP",
-    "tags": ["Excel", "Python", "Power BI", "Forecasting"],
+    "name": "KPI Dashboard Analysis",
+    "summary": "Analysed and modelled 600,000+ records for KPI dashboards in Power BI, using DAX measures to turn operational data into clear performance views for decision-makers.",
+    "initials": "KD",
+    "tags": [
+      "Power BI",
+      "DAX",
+      "KPI Reporting",
+      "Data Modelling"
+    ],
     "liveDemo": "#",
-    "github": "https://github.com/yourusername/revenue-pipeline-analysis"
+    "github": "#"
   },
   {
-    "name": "Customer Retention Deep Dive",
-    "summary": "A churn analysis using cleaned customer event data to identify retention drivers, risky segments, and revenue-at-risk opportunities.",
-    "initials": "CR",
-    "tags": ["SQL", "Python", "Visualization", "Retention"],
+    "name": "Student Records Automation",
+    "summary": "A Python and Excel automation project that processed records for 200+ students, replacing manual spreadsheet work with a repeatable, validated workflow.",
+    "initials": "SR",
+    "tags": [
+      "Python",
+      "Excel",
+      "Automation",
+      "Data Cleaning"
+    ],
     "liveDemo": "#",
-    "github": "https://github.com/yourusername/customer-retention-analysis"
+    "github": "#"
+  },
+  {
+    "name": "Data Analyst Portfolio Website",
+    "summary": "This portfolio site: a fast static website built with HTML, CSS and JavaScript, with JSON-driven project and blog content and a local development server.",
+    "initials": "DP",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Web Development"
+    ],
+    "liveDemo": "#",
+    "github": "https://github.com/Gynx-c/Data-Port"
   }
 ]
